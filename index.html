@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Emoji Mimic Website</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<div class="video-background" aria-hidden="true">
+		<video autoplay muted loop playsinline preload="auto">
+			<source src="background.mp4" type="video/mp4" />
+		</video>
+		<div class="video-overlay"></div>
+	</div>
+
+	<div class="background-orbs" aria-hidden="true">
+		<span></span>
+		<span></span>
+		<span></span>
+	</div>
+
+	<div class="floating-decor" aria-hidden="true">
+		<span class="floating-decor-item floating-decor-item-a"></span>
+		<span class="floating-decor-item floating-decor-item-b"></span>
+		<span class="floating-decor-item floating-decor-item-c"></span>
+		<span class="floating-decor-item floating-decor-item-d"></span>
+	</div>
+
+	<main class="app-shell">
+		<section class="hero-card glass-panel">
+			<div class="hero-copy">
+				<p class="eyebrow">AI Gesture Recognition</p>
+				<h1>Emoji Mimic Website</h1>
+				<p class="hero-text">
+					Use your webcam to let a Teachable Machine model read your hand gesture and mirror it with a live emoji.
+				</p>
+			</div>
+
+			<div class="status-row">
+				<span id="status-indicator" class="status-pill idle">Ready</span>
+				<span class="tiny-note">Model classes: Neutral, Thumbs Up, Thumbs Down</span>
+			</div>
+		</section>
+
+		<section class="workspace-grid">
+			<article class="glass-panel webcam-card floating">
+				<div class="panel-header">
+					<h2>Live Camera</h2>
+					<p>Allow webcam access to begin gesture detection.</p>
+				</div>
+
+				<div class="video-shell">
+					<div id="webcam-container" class="webcam-container" aria-live="polite"></div>
+					<div id="loading-indicator" class="loading-indicator">
+						<span class="spinner"></span>
+						<span>Loading model and camera...</span>
+					</div>
+				</div>
+
+				<button id="start-button" class="primary-button">Start Camera</button>
+				<button id="stop-button" class="secondary-button" disabled>Stop Camera</button>
+				<p id="error-message" class="error-message" role="alert"></p>
+			</article>
+
+			<article class="glass-panel emoji-card floating delay-1">
+				<div class="panel-header">
+					<h2>Emoji Response</h2>
+					<p>Live prediction and confidence update in real time.</p>
+				</div>
+
+				<div class="emoji-display">
+					<div id="emoji" class="emoji">😐</div>
+					<div id="prediction-label" class="prediction-label">Neutral</div>
+					<div id="confidence" class="confidence">Confidence: 0%</div>
+				</div>
+			</article>
+		</section>
+	</main>
+
+	<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>
